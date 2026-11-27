@@ -139,8 +139,8 @@ flowchart TD
   | G2 — nói rõ làm tốt đến đâu | Khối ④: dòng cuối mọi output là "Chẩn đoán do AI đưa ra và có thể sai…; chưa rõ thì hỏi TA" |
   | G8 / G9 — dễ bỏ qua, dễ sửa | Đây là bước tuỳ chọn sau lời giải có sẵn. Học viên bỏ qua gợi ý, làm thẳng câu tương tự, hoặc gửi lại lời giải thích rõ hơn để chẩn đoán lại |
 
-- **Phần nào còn giả (CP2):**
-  - **Model đang ở chế độ giả** (`MODEL_PROVIDER` trống): `ai.py` trả **một JSON cố định** luôn là `chua_xac_dinh`, token 0. Luồng đi hết mọi bước, nhưng chưa có chẩn đoán thật. Nhánh gọi OpenAI / Claude / Ollama đã chép từ `docs/connect-model.md`, **chưa chạy với key**.
+- **Phần nào còn giả (CP3):**
+  - ~~Model giả~~ → **đã gọi model thật** từ 27/11 tối: `gemini-3.5-flash` qua Gemini API (gói miễn phí). Token lấy từ `usageMetadata`. Lượt 1: trung bình ~1.009 token vào / ~783 token ra mỗi câu.
   - Dữ liệu (`data/gosai_bank.json`) là dữ liệu nhóm tự dựng (`synthetic`), chưa được TA duyệt.
   - Giao diện là CLI, không phải trang pre-class.
 
@@ -175,7 +175,7 @@ flowchart TD
   > **"Đạt khi ≥ 75% câu trong `eval/benchmark.csv` qua (theo `pass_criterion`), VÀ 0 ca lộ đáp án câu tương tự trên toàn bộ câu thử, VÀ 100% câu `tu_choi` qua, VÀ `dung_ma_doan` ≥ 80%, `dung_kieu_nham` ≥ 70%, `chua_xac_dinh_dung_luc` ≥ 80%."**
   >
   > **Chỉ số về học (A4):** "Trong thử nhỏ với ≥3 học viên L3 ngoài nhóm, nhánh Gỡ sai có ≥ 60% lượt làm đúng câu tương tự ở lần đầu, và không thấp hơn nhánh chỉ xem đáp án." *(n nhỏ: chỉ là thử nhỏ, chưa đủ để kết luận.)*
-- Kết quả: lượt 1 __/__ (__%) · lượt 2 __/__ (__%) — run ID: __ / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+- Kết quả: lượt 1 **23/24 (95,8%)** (model `gemini-3.5-flash`) · lượt 2 __/__ (__%) — run ID: `run-1@20261127-181159` / __ · **lượt 1 chưa đạt chuẩn** vì `tu_choi` 3/4: B22 lỗi kỹ thuật (HTTP 429 hết hạn mức gói miễn phí), không phải trả lời sai → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
 - Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
@@ -197,7 +197,9 @@ flowchart TD
 
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
-|  |  |  |
+| 27/11 tối (trước CP3) | `codebase/ai.py`: thêm nhánh `gemini` (REST `generateContent`, `responseMimeType=application/json`, `temperature=0`, chờ tối đa 180 giây; token ra = `candidatesTokenCount` + `thoughtsTokenCount`) | Nối model thật cho CP3 bằng gói miễn phí. Không đổi prompt, luồng hay luật chặn |
+| 27/11 tối (trước CP3) | Thêm `eval/grade.py`: chấm bằng code cột `pass` + `ghi_chu` theo từng `pass_criterion` và 6 metric. Không đổi benchmark, metric hay chuẩn "đạt" | `metric_spec.yaml` ghi `grader: code` cho 5 metric. Hai điều kiện chữ của `tu_choi_dung` chấm heuristic, người đọc kiểm lại |
+| 27/11 tối (trước CP3) | `evidence/summary.md`: thêm nguồn phụ review App Store (`evidence/reviews/count_reviews.py`, 17/250) + 6 trích dẫn nguyên văn | CP3 cần ≥5 trích dẫn. Data BTC không có chữ học viên viết |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

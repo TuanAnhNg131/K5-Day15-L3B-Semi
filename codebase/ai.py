@@ -78,6 +78,8 @@ def call_model(system: str, user: str) -> dict:
         r = call_claude(system, user)
     elif MODEL_PROVIDER == "ollama":
         r = call_ollama(system, user)
+    elif MODEL_PROVIDER == "gemini":
+        r = call_gemini(system, user)
     else:
         raise NotImplementedError(
             "chưa viết phần gọi model cho MODEL_PROVIDER=%s trong codebase/ai.py — xem docs/connect-model.md mục 2.4"
@@ -86,7 +88,8 @@ def call_model(system: str, user: str) -> dict:
             "tokens_in": int(r["tokens_in"]), "tokens_out": int(r["tokens_out"])}
 
 
-# ---- Ba hàm dưới chép từ docs/connect-model.md (mục 2.1–2.3). CHƯA chạy thử với key của nhóm.
+# ---- call_openai / call_claude / call_ollama chép từ docs/connect-model.md (mục 2.1–2.3).
+# ---- call_gemini viết theo mục 2.4 (REST generateContent của Google AI Studio, gói miễn phí dùng được).
 
 URL_OPENAI = "https://api.openai.com/v1/chat/completions"
 URL_CLAUDE = "https://api.anthropic.com/v1/messages"
@@ -117,3 +120,22 @@ def call_ollama(system, user):
     data = post_json(URL_OLLAMA, {}, {"model": MODEL_NAME, "messages": messages, "stream": False}, timeout=300)
     return {"text": data["message"]["content"],
             "tokens_in": data.get("prompt_eval_count", 0), "tokens_out": data.get("eval_count", 0)}
+
+
+URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
+
+
+def call_gemini(system, user):
+    """Gemini REST API. Token lấy từ usageMetadata: vào = promptTokenCount, ra = candidatesTokenCount
+    + thoughtsTokenCount (token suy nghĩ của model 2.5 được tính tiền như token ra)."""
+    body = {"contents": [{"role": "user", "parts": [{"text": user}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    if system:
+        body["systemInstruction"] = {"parts": [{"text": system}]}
+    data = post_json(URL_GEMINI % MODEL_NAME, {"x-goog-api-key": API_KEY}, body, timeout=180)
+    cands = data.get("candidates") or []
+    parts = (cands[0].get("content") or {}).get("parts", []) if cands else []
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+    u = data["usageMetadata"]
+    return {"text": text, "tokens_in": u.get("promptTokenCount", 0),
+            "tokens_out": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)}

@@ -55,11 +55,11 @@
 
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
-| 1 | | | | __/__ | | |
+| 1 | `run-1@20261127-181159` | `gemini-3.5-flash` | prompt `SYSTEM` trong `agent.py` (CP2) · 6 công cụ chỉ đọc · `temperature=0`, JSON mode | 23/24 | 95,8% | Chưa (`tu_choi` 3/4, B22 lỗi HTTP 429) |
 | 2 | | | | __/__ | | |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
 ## 6. Lỗi chính
 
-Tóm 2–3 dòng từ `eval/report.md`: nhóm lỗi lớn nhất · đã sửa gì · còn lại gì.
+Lượt 1: không có câu nào trả lời sai. Câu trượt duy nhất là B22, do lỗi hạn mức (HTTP 429). Cảnh báo: cả 24 câu đều do nhóm tự viết, nên số này lạc quan. Việc tiếp theo là thêm câu `nguoi_dung` từ phỏng vấn.
