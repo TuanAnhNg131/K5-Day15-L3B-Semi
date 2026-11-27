@@ -7,13 +7,13 @@
 
 | Nguồn | Đạt ngưỡng? | File |
 |---|---|---|
-| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ | `evidence/data-mining.md` |
-| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/interviews/P1.md`… |
+| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☑ (CP1) | `evidence/data-mining.md` · `evidence/count.py` |
+| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ đang hẹn | `evidence/interviews/kich-ban.md` → `P1.md`… |
 | Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/survey/` |
 
 ## 2. Số chính
 
-- Đào data: __/__ (__%) …
+- Đào data: chỉ **81/399 (20,3%)** lần sai lần đầu ở ôn tập có câu hỏi trợ giảng trong 60 phút sau · **0/399** được làm lại · 69/77 (89,6%) học viên làm ôn tập có ≥1 lần sai
 - Phỏng vấn: __/3 người gặp *(n nhỏ không ghi %)* · số lần / tháng: P1 __, P2 __, P3 __ · mỗi lần mất __–__ phút
 - Khảo sát: n = __ · __/__ (__%) …
 

@@ -1,16 +1,15 @@
-# Canvas — [tên nhóm] · Track [A–F]
+# Canvas — Semi · Track A
 
 > Điền ở guide bước 1.4. CP1 17:00 Thứ Sáu 27/11: nộp bản đầu, đủ 7 dòng (dòng 4 được ghi giả thuyết + nguồn sẽ kiểm).
 > CP2 19:30 Thứ Sáu 27/11: cập nhật (số bằng chứng đầu, lát cắt đã chốt) và điền dòng "Đã đổi gì so với CP1".
-> Track F: chép thêm thẻ đề của nhóm (khung trong file track F) xuống dưới bảng này.
 
 | # | Dòng | Nhóm điền |
 |---|---|---|
-| 1 | Track + lát cắt dự kiến | |
-| 2 | Người dùng chính (một vai cụ thể — không phải "học viên nói chung") | |
-| 3 | Pain một câu: ai — đang làm gì — vướng đâu — hậu quả | |
-| 4 | Bằng chứng đầu — CP1: giả thuyết + nguồn sẽ kiểm · CP2: số đầu tiên + 1 trích dẫn | |
-| 5 | **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả) | |
-| 6 | AI tự làm đến đâu + 1 dòng lý do: sai thì ai chịu gì | |
-| 7 | Phân công có tên | |
+| 1 | Track + lát cắt dự kiến | **Track A · EdTech** (hướng A4 "học từ lỗi"). Lát cắt dự kiến: **"Gỡ sai"**. Sau khi học viên sai một câu ôn tập cuối ngày trên trang pre-class, chỉ ra chỗ học viên hiểu nhầm, trỏ đúng đoạn bài cần đọc lại, rồi cho làm một câu tương tự. Phạm vi: 5 ý kiến thức có tỉ lệ sai cao nhất ở Day01–04. |
+| 2 | Người dùng chính (một vai cụ thể) | Học viên L3 khoá AI20K K5 vừa đi làm vừa học, làm phần **ôn tập cuối ngày** trên trang pre-class và vừa trả lời sai một câu. |
+| 3 | Pain một câu: ai — đang làm gì — vướng đâu — hậu quả | Học viên L3 làm phần ôn tập cuối ngày. Khi trả lời sai, họ chỉ thấy đáp án đúng rồi đi tiếp, không biết mình hiểu nhầm ở đâu và nên xem lại đoạn bài nào. Hậu quả là chỗ hiểu nhầm vẫn còn, lần sau gặp ý đó (bài kiểm tra, lab, hackathon) lại sai. |
+| 4 | Bằng chứng đầu — CP1: giả thuyết + nguồn sẽ kiểm | **Giả thuyết:** học viên sai câu ôn tập thì đọc đáp án rồi đi tiếp, không tự tìm lại chỗ mình hiểu nhầm. **Số đầu tiên** (data pre-class, 05–25/11, chạy lại bằng `evidence/count.py`): 69/77 học viên làm ôn tập có ≥1 lần sai lần đầu, tổng 399 lần sai. 399/399 lần được xem đáp án ngay, nhưng chỉ **81/399 (20,3%)** có câu hỏi trợ giảng trong 60 phút sau đó, và **0/399** được làm lại cùng câu. **Nguồn sẽ kiểm:** đào data (nguồn chính, chi tiết ở `evidence/data-mining.md`) + phỏng vấn ≥3 học viên L3 ngoài nhóm (để biết *vì sao*). |
+| 5 | **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả) | Một học viên L3 · vừa sai một câu ôn tập và viết một câu giải thích vì sao chọn đáp án đó · AI quyết định học viên đang hiểu nhầm kiểu nào và trỏ tới đúng mã đoạn bài cần đọc lại (hoặc nói "chưa xác định được") · học viên làm một câu tương tự và tự biết mình đã hiểu chưa. |
+| 6 | AI tự làm đến đâu + 1 dòng lý do: sai thì ai chịu gì | **AI tự đưa gợi ý và đoạn bài, không chấm điểm.** Câu tương tự do người viết và chọn bằng code, đúng/sai cũng chấm bằng code. AI có chẩn đoán sai thì học viên chỉ mất vài phút đọc nhầm đoạn bài, vì vẫn có lời giải và vẫn hỏi được TA. Rủi ro đắt nhất là **lộ đáp án câu tương tự** (học viên "đúng" mà không hiểu), nên chặn bằng cách không đưa đáp án cho model và kiểm output bằng code. |
+| 7 | Phân công có tên | **Vũ Quang Hải** (quản lý sản phẩm): hẹn và dẫn phỏng vấn, `evidence/summary.md`, bảng impact, canvas. **Nguyễn Tuấn Anh** (đội trưởng, AI): prompt chẩn đoán, nối model, chặn lộ đáp án, nộp checkpoint. **Nguyễn Anh Quân** (backend): `codebase/tools.py`, dữ liệu tự dựng (câu hỏi, kiểu hiểu nhầm, đoạn bài), `DATA_CARD.md`. **Nguyễn Đức Hải** (frontend): luồng demo, bộ câu thử `eval/benchmark.csv`, `metric_spec.yaml`. **Mỗi người phỏng vấn ≥1 học viên L3 ngoài nhóm.** |
 | — | *(CP2)* Đã đổi gì so với CP1 | |
