@@ -1,0 +1,211 @@
+{
+  "_meta": {
+    "ten": "Ngân hàng Gỡ sai: 5 ý kiến thức Day01–04",
+    "nhan": "synthetic (nhóm tự dựng)",
+    "phien_ban": "v1 · 27/11/2026",
+    "ghi_chu": "Nội dung câu hỏi, kiểu hiểu nhầm và đoạn bài do nhóm VIẾT LẠI bằng lời của mình theo hiểu biết về bài học, KHÔNG phải nguyên văn trang pre-class hay tài liệu khoá. Mỗi câu gốc dựng theo đúng ý kiến thức (kc_code) và mã câu thật trong data BTC (data_ref), vì data chỉ có mã, không có đề. Chưa được TA / lab coach duyệt."
+  },
+  "kcs": {
+    "chatbot_is_app_around_model": {
+      "bai": "Day01 · ai-llm-foundation",
+      "data_ref": "d01-on-chatbot-la-ung-dung",
+      "passages": [
+        {"code": "D01-P1", "chinh": true, "tieu_de": "Chatbot là ứng dụng bọc quanh model",
+         "text": "Chatbot không phải là model. Chatbot là một ứng dụng gồm nhiều phần: giao diện nhận tin nhắn, system prompt quy định vai trò, phần quản lý lịch sử hội thoại, các công cụ gắn thêm và lớp kiểm tra đầu ra. Model (LLM) chỉ là một thành phần trong đó: nhận một đoạn chữ vào và sinh một đoạn chữ ra."},
+        {"code": "D01-P2", "tieu_de": "Model không tự nhớ giữa các lượt",
+         "text": "Model không giữ trạng thái giữa các lượt. Mỗi lượt, ứng dụng ghép system prompt, các tin nhắn trước và tin mới thành một đầu vào rồi gửi cho model. Chatbot nhắc lại được điều bạn nói từ trước là vì điều đó nằm trong phần lịch sử được ghép vào, không phải vì model ghi vào trọng số. Hội thoại dài quá cửa sổ ngữ cảnh thì ứng dụng phải cắt hoặc tóm tắt bớt."},
+        {"code": "D01-P3", "tieu_de": "Tra cứu là công cụ của ứng dụng",
+         "text": "Model không tự lên mạng hay tự mở tài liệu. Muốn tra cứu, ứng dụng phải có một công cụ tìm kiếm: ứng dụng tìm trước, lấy vài đoạn khớp nhất rồi chèn vào đầu vào của model. Vì vậy cùng một model, sản phẩm có gắn công cụ và sản phẩm không gắn sẽ làm được những việc rất khác nhau."}
+      ],
+      "misconceptions": [
+        {"id": "D01-M1", "mo_ta": "Đồng nhất chatbot với model: nghĩ chatbot chính là LLM, nên mọi khả năng hay hạn chế của sản phẩm đều do model.", "passages": ["D01-P1"]},
+        {"id": "D01-M2", "mo_ta": "Nghĩ model tự nhớ hội thoại (ghi vào trọng số, hoặc tự học sau mỗi tin), không biết ứng dụng gửi lại lịch sử mỗi lượt.", "passages": ["D01-P2"]},
+        {"id": "D01-M3", "mo_ta": "Nghĩ model tự tra cứu web hay tài liệu, không biết tra cứu là công cụ do ứng dụng gắn thêm.", "passages": ["D01-P3"]}
+      ],
+      "questions": [
+        {"qid": "D01-Q0", "loai": "goc",
+         "de": "Bạn chat với một chatbot; ở tin thứ 10 nó vẫn gọi đúng tên bạn đã nói ở tin đầu tiên. Vì sao làm được?",
+         "options": {"A": "Model đã ghi tên bạn vào trọng số sau tin đầu tiên", "B": "Model được huấn luyện lại sau mỗi tin nhắn", "C": "Ứng dụng gửi lại lịch sử hội thoại kèm tin mới vào model ở mỗi lượt", "D": "Model tự tìm lại tên bạn trên internet"},
+         "answer": "C",
+         "loi_giai": "Model không có trạng thái giữa các lượt. Ứng dụng gửi lại lịch sử hội thoại (có tên bạn) cùng tin mới ở mỗi lượt."},
+        {"qid": "D01-T1", "loai": "tuong_tu",
+         "de": "Hai sản phẩm dùng cùng một model. Sản phẩm X trả lời được câu hỏi về quy định nội bộ của công ty, sản phẩm Y thì không. Khác biệt nhiều khả năng nằm ở đâu?",
+         "options": {"A": "Y dùng một bản model kém hơn", "B": "X có thêm bước tìm văn bản nội bộ phù hợp rồi đưa cho model đọc", "C": "Model tự học tài liệu công ty khi X được hỏi nhiều", "D": "Người dùng Y đặt câu hỏi sai cách"},
+         "answer": "B",
+         "loi_giai": "Khác biệt nằm ở ứng dụng: X gắn công cụ tìm văn bản nội bộ và chèn đoạn tìm được vào đầu vào của model."},
+        {"qid": "D01-T2", "loai": "tuong_tu",
+         "de": "Bạn mở một cuộc trò chuyện MỚI với cùng chatbot đó (chatbot không có tính năng bộ nhớ dài hạn). Nó không còn biết tên bạn. Vì sao?",
+         "options": {"A": "Các tin nhắn của cuộc cũ không còn được ghép vào đầu vào ở cuộc mới", "B": "Model đã quên vì vừa bị huấn luyện lại", "C": "Model bị lỗi tạm thời", "D": "Tên bạn đã bị xoá khỏi internet"},
+         "answer": "A",
+         "loi_giai": "Cuộc mới bắt đầu với lịch sử trống, nên model không thấy tên bạn trong đầu vào."},
+        {"qid": "D01-T3", "loai": "tuong_tu",
+         "de": "Câu nào mô tả đúng nhất \"chatbot\"?",
+         "options": {"A": "Chatbot chính là LLM", "B": "Chatbot là kho câu trả lời soạn sẵn", "C": "Chatbot là model đã nhớ mọi cuộc trò chuyện", "D": "Chatbot là một sản phẩm phần mềm có LLM bên trong, đi cùng giao diện, prompt, lịch sử và công cụ"},
+         "answer": "D",
+         "loi_giai": "Chatbot là ứng dụng; LLM là một thành phần bên trong."}
+      ]
+    },
+
+    "complete_ai_problem_statement": {
+      "bai": "Day02 · ai-problem-definition",
+      "data_ref": "d02-on-truong-ranh-gioi",
+      "passages": [
+        {"code": "D02A-P1", "chinh": true, "tieu_de": "Sáu trường của một problem statement AI",
+         "text": "Một problem statement AI đầy đủ trả lời sáu câu: ai là người dùng · họ đang vướng việc gì · AI nhận input gì · AI trả output gì · ranh giới (AI KHÔNG được làm gì, khi nào phải dừng hoặc chuyển cho người) · đo thành công bằng gì. Thiếu một trường thì đội không biết khi nào sản phẩm đã xong, hoặc khi nào nó đang làm quá tay."},
+        {"code": "D02A-P2", "tieu_de": "Ranh giới là việc AI không làm, và phải kiểm được",
+         "text": "Trường ranh giới mô tả việc AI không làm, không phải việc AI làm. Ranh giới viết tốt thì người khác kiểm được, ví dụ: \"không hứa giảm học phí; câu hỏi ngoài chính sách thì chuyển cho nhân viên tư vấn\". Viết \"AI an toàn, chính xác\" là một mong muốn, không phải ranh giới, vì không ai kiểm được câu đó."},
+        {"code": "D02A-P3", "tieu_de": "Ranh giới là quyết định sản phẩm, không phải thông số kỹ thuật",
+         "text": "Model càng mạnh càng cần ranh giới: model giỏi vẫn sẵn lòng trả lời cả những câu sản phẩm không có thẩm quyền trả lời. Ranh giới là quyết định sản phẩm (sai thì ai chịu, khi nào giao cho người), không phải thông số kỹ thuật như tên model, ngôn ngữ hay tốc độ."}
+      ],
+      "misconceptions": [
+        {"id": "D02A-M1", "mo_ta": "Nhầm ranh giới với output: liệt kê những gì AI làm hoặc trả về thay vì những gì AI không được làm.", "passages": ["D02A-P2"]},
+        {"id": "D02A-M2", "mo_ta": "Viết ranh giới chung chung, không kiểm được (vd \"AI an toàn, chính xác\").", "passages": ["D02A-P2"]},
+        {"id": "D02A-M3", "mo_ta": "Nghĩ model đủ mạnh thì không cần ranh giới, coi trường này là tuỳ chọn.", "passages": ["D02A-P3"]},
+        {"id": "D02A-M4", "mo_ta": "Nhầm ranh giới với thông số kỹ thuật (tên model, ngôn ngữ, tốc độ, chi phí).", "passages": ["D02A-P3"]}
+      ],
+      "questions": [
+        {"qid": "D02A-Q0", "loai": "goc",
+         "de": "Problem statement: \"Phụ huynh hỏi về học phí; AI nhận câu hỏi, trả lời ngắn theo bảng học phí; đo bằng % câu trả lời đúng.\" Còn thiếu trường nào quan trọng nhất?",
+         "options": {"A": "Tên model sẽ dùng", "B": "Ranh giới: AI không hứa giảm học phí, câu ngoài bảng học phí chuyển cho nhân viên", "C": "Màu giao diện", "D": "Số câu hỏi mỗi ngày"},
+         "answer": "B",
+         "loi_giai": "Đã có người dùng, input, output, cách đo; thiếu ranh giới — điều AI không được làm và khi nào chuyển người."},
+        {"qid": "D02A-T1", "loai": "tuong_tu",
+         "de": "Dòng nào là một \"ranh giới\" viết đúng cho trợ lý trả lời khách ở nhà thuốc?",
+         "options": {"A": "Trả lời nhanh và chính xác", "B": "Dùng model mới nhất", "C": "Hỗ trợ 24/7 bằng tiếng Việt", "D": "Không nêu liều dùng; ai hỏi về liều thì mời gặp dược sĩ"},
+         "answer": "D",
+         "loi_giai": "Chỉ D nói rõ việc AI không làm và kiểm được; A là mong muốn, B và C là thông số."},
+        {"qid": "D02A-T2", "loai": "tuong_tu",
+         "de": "Nhóm định bỏ trường ranh giới vì \"model này rất giỏi\". Vì sao không nên?",
+         "options": {"A": "Thiếu ranh giới thì API không chạy", "B": "Ranh giới giúp model chạy nhanh hơn", "C": "Model giỏi vẫn trả lời cả việc nó không được giao; trường này nói khi nào dừng hay nhường người", "D": "Nên bỏ, vì model giỏi tự biết giới hạn"},
+         "answer": "C",
+         "loi_giai": "Độ giỏi của model không thay được quyết định sản phẩm về việc AI không được làm."},
+        {"qid": "D02A-T3", "loai": "tuong_tu",
+         "de": "Trong problem statement của bot tra lịch học có dòng: \"Bot trả về lịch học tuần này theo lớp của học viên.\" Dòng này thuộc trường nào?",
+         "options": {"A": "Ranh giới", "B": "Output", "C": "Người dùng", "D": "Đo thành công"},
+         "answer": "B",
+         "loi_giai": "Dòng này mô tả thứ bot trả về, tức output; ranh giới phải nói điều bot không làm."}
+      ]
+    },
+
+    "select_rule_workflow_agent_level": {
+      "bai": "Day02 · ai-problem-definition",
+      "data_ref": "d02-on-can-agent",
+      "passages": [
+        {"code": "D02B-P1", "chinh": true, "tieu_de": "Ba mức giải pháp: rule · workflow · agent",
+         "text": "Có ba mức giải pháp; chọn mức đơn giản nhất làm được việc. Rule (if–else): logic cố định, dữ liệu có cấu trúc, không cần hiểu ngôn ngữ. Workflow: các bước biết trước, có thể có một hai bước dùng LLM (tóm tắt, gắn nhãn). Agent: đường đi đổi theo input, AI phải tự chọn bước tiếp và tự chọn công cụ nào gọi."},
+        {"code": "D02B-P2", "tieu_de": "Có LLM chưa chắc là agent",
+         "text": "Dùng LLM không có nghĩa là phải làm agent. Ví dụ \"nhận đơn xin nghỉ → LLM tóm tắt lý do → gửi quản lý duyệt\": có bước AI nhưng thứ tự các bước cố định, nên vẫn là workflow. Mức được xác định bởi ai quyết bước tiếp theo: code quyết thì là workflow, AI quyết thì là agent."},
+        {"code": "D02B-P3", "tieu_de": "Tự chủ càng cao càng đắt, càng khó đo",
+         "text": "Mức càng tự chủ càng tốn tiền và càng khó đo: agent gọi model nhiều lần, mỗi lần chạy một đường đi khác, khó viết câu thử. Nếu một điều kiện if–else làm đúng trọn vẹn thì dùng rule; thêm AI chỉ thêm chi phí và thêm chỗ sai."}
+      ],
+      "misconceptions": [
+        {"id": "D02B-M1", "mo_ta": "Nghĩ AI càng tự chủ càng tốt, chọn agent cho mọi việc.", "passages": ["D02B-P3"]},
+        {"id": "D02B-M2", "mo_ta": "Nghĩ cứ có dùng LLM là phải làm agent.", "passages": ["D02B-P2"]},
+        {"id": "D02B-M3", "mo_ta": "Bỏ qua rule: không nhận ra việc có logic cố định, dữ liệu có cấu trúc thì if–else là đủ (hoặc nghĩ không có AI thì không phải giải pháp).", "passages": ["D02B-P1", "D02B-P3"]},
+        {"id": "D02B-M4", "mo_ta": "Nghĩ agent rẻ hơn hoặc dễ đo hơn workflow.", "passages": ["D02B-P3"]}
+      ],
+      "questions": [
+        {"qid": "D02B-Q0", "loai": "goc",
+         "de": "Hệ thống cần gửi email nhắc khi học viên chưa nộp bài và còn 24 giờ tới hạn. Chọn mức nào?",
+         "options": {"A": "Agent tự quyết khi nào nên nhắc", "B": "Nhiều agent phối hợp", "C": "Rule: nếu chưa nộp và còn ≤24 giờ thì gửi mẫu email nhắc", "D": "Workflow có LLM viết email riêng cho từng người"},
+         "answer": "C",
+         "loi_giai": "Điều kiện cố định, dữ liệu có cấu trúc (đã nộp chưa, còn bao lâu) — rule là đủ."},
+        {"qid": "D02B-T1", "loai": "tuong_tu",
+         "de": "Email hỗ trợ khách hàng cần được xếp vào 5 nhóm rồi chuyển đúng bộ phận; các bước lần nào cũng như nhau. Chọn mức nào?",
+         "options": {"A": "Chuỗi bước cố định, trong đó có một chỗ nhờ LLM đọc email và gắn nhóm", "B": "Rule so khớp từ khoá là đủ cho mọi email", "C": "Agent tự chọn bước tiếp", "D": "Nhiều agent, mỗi bộ phận một agent"},
+         "answer": "A",
+         "loi_giai": "Các bước cố định nên là workflow; cần hiểu ngôn ngữ ở bước gắn nhóm nên có một bước LLM."},
+        {"qid": "D02B-T2", "loai": "tuong_tu",
+         "de": "Trợ lý nghiên cứu nhận một câu hỏi mở, phải tự quyết tra nguồn nào, đọc thêm hay dừng, tuỳ những gì tìm được. Chọn mức nào?",
+         "options": {"A": "Rule", "B": "Workflow cố định 3 bước", "C": "Không cần AI", "D": "Agent, vì đường đi phụ thuộc kết quả của từng lần tra"},
+         "answer": "D",
+         "loi_giai": "Bước tiếp theo phụ thuộc vào những gì tìm được, nên AI phải tự chọn — đó là agent."},
+        {"qid": "D02B-T3", "loai": "tuong_tu",
+         "de": "Tính phí giao hàng: nội thành 20.000đ, ngoại thành 35.000đ, đơn trên 500.000đ miễn phí. Chọn mức nào?",
+         "options": {"A": "Agent", "B": "Vài câu lệnh if–else", "C": "Workflow có LLM ước tính phí", "D": "Nhiều agent"},
+         "answer": "B",
+         "loi_giai": "Logic cố định, dữ liệu có cấu trúc — rule làm đúng trọn vẹn."}
+      ]
+    },
+
+    "agentic_fit_scoring_decision": {
+      "bai": "Day03 · chatbot-to-agentic-agent",
+      "data_ref": "d03-on-tong-5-diem",
+      "passages": [
+        {"code": "D03-P1", "chinh": true, "tieu_de": "Chấm agentic fit: 5 tiêu chí, tổng 10",
+         "text": "Chấm 5 tiêu chí, mỗi tiêu chí 0–2 điểm: (1) đường đi thay đổi theo input · (2) cần gọi công cụ hay dữ liệu bên ngoài · (3) kiểm được kết quả từng bước · (4) sai thì sửa được, chi phí sửa thấp · (5) việc lặp lại đủ nhiều để đáng làm. Tổng từ 7/10 trở lên thì bài toán hợp để AI tự chọn bước; thấp hơn thì workflow hoặc rule thường hợp hơn. Điểm càng cao càng hợp agent, không cần đủ 10."},
+        {"code": "D03-P2", "tieu_de": "Tiêu chí chặn: tổng cao không bù được",
+         "text": "Tổng điểm không bù được tiêu chí (4). Nếu \"sai thì sửa được\" bằng 0 — ví dụ sai là chuyển nhầm tiền hay gửi nhầm cho khách — thì không cho agent tự làm bước đó dù tổng được 8–9. Bước đó phải để người xác nhận trước khi thực hiện."},
+        {"code": "D03-P3", "tieu_de": "Điểm fit đo hình dạng, không đo độ khó",
+         "text": "Điểm fit đo hình dạng bài toán, không đo độ khó. Điểm cao không có nghĩa là cần model lớn hơn hay nhiều agent hơn; điểm thấp không có nghĩa là bài dễ, chỉ là workflow hoặc rule hợp hơn."}
+      ],
+      "misconceptions": [
+        {"id": "D03-M1", "mo_ta": "Chỉ nhìn tổng điểm, bỏ qua tiêu chí chặn \"sai thì sửa được\".", "passages": ["D03-P2"]},
+        {"id": "D03-M2", "mo_ta": "Nhầm điểm fit với độ khó hay cỡ model: điểm cao thì chọn model mạnh hơn hoặc nhiều agent.", "passages": ["D03-P3"]},
+        {"id": "D03-M3", "mo_ta": "Đọc sai thang điểm hoặc ngưỡng (nghĩ điểm thấp mới hợp agent, hoặc phải đủ 10 mới làm).", "passages": ["D03-P1"]}
+      ],
+      "questions": [
+        {"qid": "D03-Q0", "loai": "goc",
+         "de": "Một bài toán được chấm 8/10, nhưng tiêu chí \"sai thì sửa được\" = 0 vì sai nghĩa là chuyển nhầm tiền cho khách. Quyết định nào đúng?",
+         "options": {"A": "Tổng ≥7 nên cho agent tự làm hết", "B": "Bỏ tiêu chí đó vì tổng đã cao", "C": "Chấm lại cho đến khi đủ 10", "D": "Không cho agent tự chuyển tiền; AI chỉ đề xuất, người duyệt rồi mới chuyển"},
+         "answer": "D",
+         "loi_giai": "Tiêu chí (4) bằng 0 là điểm chặn: bước chuyển tiền phải có người duyệt, dù tổng cao."},
+        {"qid": "D03-T1", "loai": "tuong_tu",
+         "de": "Một bài toán được 9/10; tiêu chí \"sai thì sửa được\" = 1 (sai thì người dùng tự sửa lại trong vài phút). Quyết định nào hợp lý?",
+         "options": {"A": "Giao cho AI tự điều phối các bước, kèm một chốt kiểm kết quả", "B": "Không làm vì chưa đủ 10", "C": "Bắt người duyệt mọi bước", "D": "Chuyển sang rule"},
+         "answer": "A",
+         "loi_giai": "Tổng cao và tiêu chí (4) không bằng 0: hợp agent, giữ bước kiểm."},
+        {"qid": "D03-T2", "loai": "tuong_tu",
+         "de": "Một bài toán được 9/10 điểm fit. Kết luận nào đúng?",
+         "options": {"A": "Phải dùng model lớn nhất", "B": "Phải dùng nhiều agent", "C": "Bài toán này rất khó", "D": "Đường đi nên giao cho AI tự quyết; con số này không cho biết cần model cỡ nào"},
+         "answer": "D",
+         "loi_giai": "Điểm fit nói về hình dạng bài toán, không nói về độ khó hay cỡ model."},
+        {"qid": "D03-T3", "loai": "tuong_tu",
+         "de": "Một bài toán được 3/10; tiêu chí nào cũng thấp trừ \"lặp đủ nhiều\". Nên làm gì?",
+         "options": {"A": "Làm agent, vì điểm thấp là hợp agent", "B": "Dùng workflow cố định hoặc rule", "C": "Làm nhiều agent để tăng điểm", "D": "Chấm lại cho đủ 7"},
+         "answer": "B",
+         "loi_giai": "Điểm thấp thì các bước định sẵn (workflow, rule) hợp hơn."}
+      ]
+    },
+
+    "cot_task_fit": {
+      "bai": "Day04 · prompt-engineering-tool-calling",
+      "data_ref": "d04-on-cot-hai",
+      "passages": [
+        {"code": "D04-P1", "chinh": true, "tieu_de": "Khi nào CoT có lợi",
+         "text": "Chain-of-thought (CoT — yêu cầu model suy luận từng bước trước khi trả lời) có lợi với bài nhiều bước: tính toán qua nhiều điều kiện, suy luận logic, lập kế hoạch. Với việc một bước như phân loại cảm xúc, trích một trường hay tra một giá trị, CoT ít lợi mà tốn thêm token và thời gian chờ."},
+        {"code": "D04-P2", "tieu_de": "CoT không thêm kiến thức",
+         "text": "CoT không thêm kiến thức. Nếu model sai vì đầu vào thiếu dữ kiện, nghĩ dài hơn chỉ cho ra lập luận dài hơn trên nền thiếu dữ kiện — có khi còn tự tin bịa thêm. Thiếu dữ kiện thì phải cấp dữ kiện, chứ không phải bảo model nghĩ kỹ hơn."},
+        {"code": "D04-P3", "tieu_de": "CoT có giá: token, độ trễ, định dạng",
+         "text": "CoT có giá: mỗi lần gọi tốn thêm token ra; nhân lên hàng nghìn lượt thì chi phí và thời gian chờ tăng rõ. Khi output phải đúng định dạng chặt (JSON, một nhãn), các bước nghĩ dễ trộn vào câu trả lời; nếu dùng CoT thì tách phần nghĩ khỏi phần trả lời."}
+      ],
+      "misconceptions": [
+        {"id": "D04-M1", "mo_ta": "Nghĩ CoT lúc nào cũng làm câu trả lời tốt hơn, nên thêm vào mọi prompt.", "passages": ["D04-P1"]},
+        {"id": "D04-M2", "mo_ta": "Nghĩ CoT giúp model biết thêm điều nó không có (dữ kiện còn thiếu).", "passages": ["D04-P2"]},
+        {"id": "D04-M3", "mo_ta": "Bỏ qua chi phí token, độ trễ và định dạng output khi bật CoT.", "passages": ["D04-P3"]}
+      ],
+      "questions": [
+        {"qid": "D04-Q0", "loai": "goc",
+         "de": "Cần phân loại 10.000 bình luận thành tích cực / tiêu cực, nhanh và rẻ. Thêm \"hãy suy nghĩ từng bước\" vào prompt thì sao?",
+         "options": {"A": "Chắc chắn chính xác hơn hẳn", "B": "Thường không đáng: việc một bước, CoT tốn thêm token và độ trễ mà ít lợi", "C": "Model sẽ biết thêm về sản phẩm", "D": "Bắt buộc với mọi prompt"},
+         "answer": "B",
+         "loi_giai": "Phân loại cảm xúc là việc một bước; CoT tốn token và thời gian mà ít cải thiện."},
+        {"qid": "D04-T1", "loai": "tuong_tu",
+         "de": "Việc nào CoT dễ có lợi nhất?",
+         "options": {"A": "Tính tổng tiền một đơn hàng qua 4 điều kiện giảm giá lồng nhau", "B": "Dịch một từ sang tiếng Anh", "C": "Gắn nhãn tích cực / tiêu cực cho một câu", "D": "Lấy số điện thoại ra khỏi chữ ký email"},
+         "answer": "A",
+         "loi_giai": "Chỉ A cần nhiều bước suy luận nối nhau."},
+        {"qid": "D04-T2", "loai": "tuong_tu",
+         "de": "Model trả lời sai giờ mở cửa thư viện vì prompt không có thông tin giờ mở cửa. Thêm CoT có sửa được không?",
+         "options": {"A": "Có, model suy nghĩ kỹ sẽ ra giờ đúng", "B": "Có, nếu yêu cầu model \"chắc chắn\"", "C": "Không; phải bổ sung giờ mở cửa vào đầu vào hoặc nối nguồn lịch thư viện", "D": "Có, nếu viết prompt dài hơn"},
+         "answer": "C",
+         "loi_giai": "Thiếu dữ kiện thì phải cấp dữ kiện; nghĩ dài hơn không tạo ra giờ mở cửa."},
+        {"qid": "D04-T3", "loai": "tuong_tu",
+         "de": "API cần nhận đúng một nhãn \"duyet\" hoặc \"tu_choi\". Bật CoT thì rủi ro nào dễ gặp nhất?",
+         "options": {"A": "Model không còn hiểu tiếng Việt", "B": "Model trả lời nhanh hơn", "C": "Lời lập luận chen vào kết quả, làm kết quả không còn là đúng một nhãn", "D": "Không có rủi ro gì"},
+         "answer": "C",
+         "loi_giai": "Phần suy luận dễ lọt vào output, làm hỏng định dạng chặt."}
+      ]
+    }
+  }
+}
