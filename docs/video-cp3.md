@@ -2,7 +2,18 @@
 
 Yêu cầu: thao tác thật, AI trả kết quả thật. Tải lên YouTube "Không công khai" hoặc Drive "Bất kỳ ai có đường liên kết"; **mở thử bằng cửa sổ ẩn danh** trước khi nộp.
 
-**Chuẩn bị (không quay):** `.env` đã có key. Phóng to chữ terminal (Ctrl + `+`), xoá màn hình. **Không để `.env` hay key lọt vào khung hình.**
+**Chuẩn bị (không quay):** `.env` đã có key. Chạy `python codebase/web.py`, mở http://localhost:8080, phóng to trang (Ctrl + `+`). **Không để `.env` hay key lọt vào khung hình.**
+
+### Cách A — giao diện web (khuyên dùng)
+
+| Giây | Trên màn hình | Lời nói (gợi ý) |
+|---|---|---|
+| 0–5 | Trang chủ, góc phải có huy hiệu "AI thật · gemini-…" → bấm câu D04 | "Gỡ sai: học viên vừa làm câu ôn tập cuối ngày." |
+| 5–10 | Chọn A → Nộp → thấy "Chưa đúng — đáp án B" + lời giải | "Sai. Trang pre-class hiện nay dừng ở đây: thấy đáp án rồi đi tiếp." |
+| 10–20 | Gõ "em nghĩ cứ bảo model suy nghĩ từng bước thì kiểu gì cũng chính xác hơn" → Gỡ sai → thấy Chẩn đoán, đoạn [D04-P1], dòng "AI: gemini… token vào … / ra …" | "AI thật đọc lời giải thích, chẩn đoán kiểu hiểu nhầm, trỏ đúng đoạn bài cần đọc lại." |
+| 20–30 | Câu tương tự D04-T1 → chọn A → Nộp → "Đúng rồi — chỗ hiểu nhầm đã gỡ được" | "Làm câu tương tự, code chấm — đúng. Đáp án câu này không bao giờ gửi cho AI hay trình duyệt trước khi nộp." |
+
+### Cách B — dòng lệnh
 
 | Giây | Trên màn hình | Lời nói (gợi ý) |
 |---|---|---|

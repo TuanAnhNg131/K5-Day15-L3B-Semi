@@ -1,7 +1,19 @@
 > Đây là khung repo nộp bài. Điền mọi chỗ `____`, giữ nguyên tên các mục. **Mục 0 xoá đi sau khi tạo repo xong.**
 > Giờ, mốc, luật, rubric: xem `README.md`, `02-guide.md`, `03-rubric.md` trong repo đề (bộ đề BTC phát).
 
-# [Tên nhóm] — [Tên lát cắt]
+# Semi — Gỡ sai sau câu ôn tập
+
+**Dùng thử ngay:**
+
+```
+cp .env.example .env               # điền MODEL_PROVIDER=gemini · MODEL_NAME=gemini-3.5-flash-lite · API_KEY=...
+python codebase/web.py             # trang web → mở http://localhost:8080
+python run.py                      # hoặc dòng lệnh: D04-Q0 | A | vì sao bạn chọn A
+```
+
+Trang web có 4 phần: **Giới thiệu** (pain, cách hoạt động, kết quả eval) · **Ôn tập** (5 câu + tổng kết phiên) · **Thử nghiệm** (đo chỉ số học: mỗi câu sai xếp xen kẽ vào "chỉ xem đáp án" hoặc "Gỡ sai") · **Kết quả** (số liệu trực tiếp). Deploy lên Render: [docs/deploy.md](docs/deploy.md).
+
+Học viên chọn một câu ôn tập. Nếu sai, trang hiện đáp án + lời giải (như pre-class), rồi hỏi **vì sao bạn chọn đáp án đó**. AI chẩn đoán kiểu hiểu nhầm và trỏ tới đoạn bài cần đọc lại; học viên làm một câu tương tự (code chấm). Sai tiếp thì có câu hỏi TA soạn sẵn để học viên tự gửi.
 
 **Thành viên, lớp, track:** xem [TEAMS.md](TEAMS.md). **Điền TEAMS.md đúng format**: khi chấm và đánh giá, BTC quét file này để ghép điểm cho từng người.
 
@@ -77,6 +89,7 @@ Trong README này lệnh viết là `python …`; máy nhóm cần `python3` hay
 | Lệnh | Làm gì |
 |---|---|
 | `python run.py` | Chạy bản chạy thử (gõ đầu vào, nhận kết quả, kèm số lần gọi model / token) |
+| `python codebase/web.py [cổng]` | Giao diện web của bản chạy thử → http://localhost:8080. Gọi cùng `agent.answer()`, hiện model / token mỗi lượt |
 | `python run.py check` | Kiểm `eval/benchmark.csv` (6 cột, số câu, `kho` / `tu_choi`, mã `source`, ô trống, dòng mẫu) `eval/metric_spec.yaml` (≥3 metric điền đủ) và `TEAMS.md` (đúng format để BTC quét). Chỉ cảnh báo, không sửa file |
 | `python run.py eval --try` | **Thử nối model:** chạy 3 câu đầu (`--try 5` = 5 câu) → `eval/run-try.csv`. Thấy "Nối model được" là xong. Không tính là một lượt |
 | `python run.py eval` | Chạy cả bộ qua `codebase/agent.py` → `eval/run-1.csv` (lần sau `run-2.csv`…) + `traces/run-1.jsonl`. Mỗi dòng có run ID, model, số lần gọi model / công cụ, token. Model còn giả → chỉ ghi `run-mock.csv`; mọi câu lỗi → `run-error.csv`; Ctrl+C → `run-stopped.csv` — đều **không** được đánh số |
@@ -108,8 +121,9 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Thật** (bắt buộc từ CP3) | Model: ____ |
-|  |  |  |
+| Lời gọi AI ở quyết định trung tâm | **Thật** (bắt buộc từ CP3) | Model: Gemini `gemini-3.5-flash-lite` (demo) · lượt 1 eval: `gemini-3.5-flash` |
+| Câu hỏi, kiểu hiểu nhầm, đoạn bài, câu tương tự | Giả (`synthetic`, nhóm tự viết, chưa TA duyệt) | `data/gosai_bank.json`, mô tả ở `data/DATA_CARD.md` |
+| Giao diện | Thật, chạy trên máy | CLI + web (`codebase/web.py`); chưa gắn vào trang pre-class |
 
 ## Dùng AI vào việc gì
 

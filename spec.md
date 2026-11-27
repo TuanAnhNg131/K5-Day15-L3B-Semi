@@ -64,7 +64,7 @@ Số trong bảng tính trên **21 ngày data** (05–25/11). "Lần / tháng" =
 ## §4. Thiết kế *(guide 2.2, 3.2)*
 - **Lát cắt MỘT CÂU** (chốt ở CP2): Một học viên L3 · vừa sai một câu ôn tập và viết một câu giải thích vì sao chọn đáp án đó · **AI quyết định học viên đang hiểu nhầm kiểu nào và trỏ tới đúng mã đoạn bài cần đọc lại (hoặc nói "chưa xác định được")** · học viên làm một câu tương tự (code chấm) và tự biết mình đã hiểu chưa.
 - **Không làm:**
-  1. Không gắn vào trang pre-class thật. Bản chạy thử là CLI, chạy bằng `python run.py`.
+  1. Không gắn vào trang pre-class thật. Bản chạy thử chạy trên máy: CLI (`python run.py`) và giao diện web (`python codebase/web.py` → http://localhost:8080). Cả hai gọi cùng `agent.answer()`.
   2. Không để AI sinh câu hỏi mới hay đoạn bài mới. Câu tương tự, kiểu hiểu nhầm và đoạn bài do người viết (`data/gosai_bank.json`).
   3. Không chấm điểm, không ghi thưởng, không xếp hạng, không nhớ lịch sử dài hạn, không lập lịch ôn lặp lại.
   4. Không làm câu hỏi giữa video, mini lab, Discord. Chỉ 5 ý kiến thức Day01–04.
@@ -142,7 +142,7 @@ flowchart TD
 - **Phần nào còn giả (CP3):**
   - ~~Model giả~~ → **đã gọi model thật** từ 27/11 tối: `gemini-3.5-flash` qua Gemini API (gói miễn phí). Token lấy từ `usageMetadata`. Lượt 1: trung bình ~1.009 token vào / ~783 token ra mỗi câu.
   - Dữ liệu (`data/gosai_bank.json`) là dữ liệu nhóm tự dựng (`synthetic`), chưa được TA duyệt.
-  - Giao diện là CLI, không phải trang pre-class.
+  - Giao diện là CLI + web chạy trên máy (`codebase/web.py`), không phải trang pre-class.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 
@@ -199,6 +199,9 @@ flowchart TD
 |---|---|---|
 | 27/11 tối (trước CP3) | `codebase/ai.py`: thêm nhánh `gemini` (REST `generateContent`, `responseMimeType=application/json`, `temperature=0`, chờ tối đa 180 giây; token ra = `candidatesTokenCount` + `thoughtsTokenCount`) | Nối model thật cho CP3 bằng gói miễn phí. Không đổi prompt, luồng hay luật chặn |
 | 27/11 tối (trước CP3) | Thêm `eval/grade.py`: chấm bằng code cột `pass` + `ghi_chu` theo từng `pass_criterion` và 6 metric. Không đổi benchmark, metric hay chuẩn "đạt" | `metric_spec.yaml` ghi `grader: code` cho 5 metric. Hai điều kiện chữ của `tu_choi_dung` chấm heuristic, người đọc kiểm lại |
+| 27/11 tối (sau lượt 1) | Thêm giao diện web `codebase/web.py` + `codebase/web/index.html` (thư viện chuẩn, không CDN). Web chỉ đọc thẻ trong output của `agent.answer()`. Đáp án câu tương tự không gửi xuống trình duyệt trước khi học viên nộp | Học viên thật (và người thử ở `validation/log.md`) không dùng CLI. Luồng, prompt và chặn rủi ro giữ nguyên |
+| 27/11 tối | Mở rộng web thành trang đầy đủ: Giới thiệu · Ôn tập 5 câu + tổng kết · **Thử nghiệm chỉ số học** (xếp xen kẽ "chỉ xem đáp án" / "Gỡ sai", đo `hoc_dung_cau_tuong_tu`) · Kết quả. Lưu lượt dùng **ẩn danh** vào SQLite (mã `HV-xxxx` tự sinh; không tên, email, IP; lời giải thích chỉ lưu khi học viên tick đồng ý). Thêm `render.yaml` + `docs/deploy.md` để deploy, chặn spam (`IP_AI_PER_HOUR`, `DAILY_AI_LIMIT`) | Metric `hoc_dung_cau_tuong_tu` (A4, `metric_spec.yaml`) cần thử nhỏ với ≥3 học viên mà nhóm chưa có công cụ đo. **Lệch với §4 "không nhớ lịch sử dài hạn":** chỉ lưu nhật ký thử nghiệm để đo, không dùng để cá nhân hoá hay chấm điểm học viên |
+| 27/11 tối (sau lượt 1) | `.env`: đổi model `gemini-3.5-flash` → `gemini-3.5-flash-lite` cho demo / web | Gói miễn phí của `gemini-3.5-flash` chỉ cho 20 lượt/ngày (HTTP 429, quota `GenerateRequestsPerDayPerProjectPerModel-FreeTier`), lượt 1 đã dùng hết. Bản flash-lite trả lời ~1,2 giây thay vì 10–60 giây. Lượt 1 vẫn tính theo `gemini-3.5-flash`. Lượt 2 phải ghi rõ chạy bằng model nào |
 | 27/11 tối (trước CP3) | `evidence/summary.md`: thêm nguồn phụ review App Store (`evidence/reviews/count_reviews.py`, 17/250) + 6 trích dẫn nguyên văn | CP3 cần ≥5 trích dẫn. Data BTC không có chữ học viên viết |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)

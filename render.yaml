@@ -1,0 +1,24 @@
+# Deploy "Gỡ sai" lên Render (gói miễn phí). Hướng dẫn: docs/deploy.md
+services:
+  - type: web
+    name: go-sai
+    runtime: python
+    plan: free
+    buildCommand: "python --version"
+    startCommand: "python codebase/web.py"
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: MODEL_PROVIDER
+        value: gemini
+      - key: MODEL_NAME
+        value: gemini-3.5-flash-lite
+      - key: API_KEY          # dán key trên dashboard Render, KHÔNG ghi vào file này
+        sync: false
+      - key: ADMIN_TOKEN      # chuỗi bí mật để tải /api/export.csv; bỏ trống = tắt
+        sync: false
+      - key: DAILY_AI_LIMIT
+        value: "300"
+      - key: IP_AI_PER_HOUR
+        value: "20"
