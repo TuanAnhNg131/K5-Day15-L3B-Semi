@@ -19,6 +19,7 @@ Nối model thật: điền .env (chép từ .env.example), rồi viết nhánh 
 """
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -53,16 +54,23 @@ FAKE_REPLY = json.dumps({"kieu_nham": "chua_xac_dinh", "kieu_phu": None, "ma_doa
                          "goi_y": "[giả — chưa nối model]", "ngoai_pham_vi": False}, ensure_ascii=False)
 
 
-def post_json(url, headers, body, timeout=60):
-    """Gửi POST JSON, trả về JSON phản hồi. Chỉ dùng thư viện chuẩn (urllib). Chép từ docs/connect-model.md."""
-    req = urllib.request.Request(
-        url, data=json.dumps(body).encode("utf-8"), method="POST",
-        headers=dict({"Content-Type": "application/json"}, **headers))
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = json.loads(r.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        raise RuntimeError("HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
+def post_json(url, headers, body, timeout=60, retries=2):
+    """Gửi POST JSON, trả về JSON phản hồi. Chỉ dùng thư viện chuẩn (urllib). Chép từ docs/connect-model.md.
+    Tự thử lại khi gặp HTTP 429 (rate limit tạm thời) với thời gian nghỉ tăng dần."""
+    payload = json.dumps(body).encode("utf-8")
+    hdrs = dict({"Content-Type": "application/json"}, **headers)
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(url, data=payload, method="POST", headers=hdrs)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", "replace")[:300]
+            if e.code == 429 and attempt < retries:
+                time.sleep(15 * (attempt + 1))
+                continue
+            raise RuntimeError("HTTP %d: %s" % (e.code, err_body))
     if SHOW_RAW:
         print(json.dumps(data, ensure_ascii=False, indent=2)[:3000])
     return data
@@ -117,7 +125,14 @@ def call_claude(system, user):
 
 def call_ollama(system, user):
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
-    data = post_json(URL_OLLAMA, {}, {"model": MODEL_NAME, "messages": messages, "stream": False}, timeout=300)
+    body = {
+        "model": MODEL_NAME,
+        "messages": messages,
+        "stream": False,
+        "format": "json",
+        "options": {"temperature": 0, "num_predict": 220},
+    }
+    data = post_json(URL_OLLAMA, {}, body, timeout=300)
     return {"text": data["message"]["content"],
             "tokens_in": data.get("prompt_eval_count", 0), "tokens_out": data.get("eval_count", 0)}
 

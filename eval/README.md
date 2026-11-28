@@ -56,10 +56,14 @@
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
 | 1 | `run-1@20261127-181159` | `gemini-3.5-flash` | prompt `SYSTEM` trong `agent.py` (CP2) · 6 công cụ chỉ đọc · `temperature=0`, JSON mode | 23/24 | 95,8% | Chưa (`tu_choi` 3/4, B22 lỗi HTTP 429) |
-| 2 | | | | __/__ | | |
+| 2 | `run-2@20261128-101226` | `gemini-3.6-flash` | Rút gọn prompt (bỏ toàn văn đoạn bài, gọn `goi_y` ≤180 ký tự), thêm retry 429; 3 câu cuối (B21, B22, B24) lỗi HTTP 429 hết quota ngày | 21/24 | 87,5% | Chưa (`tu_choi` 1/4 do 3 lỗi 429) |
+| 3 | `run-3@20261128-102100` | `gemini-3.5-flash-lite` | Đổi sang `flash-lite`, `--wait 1`; B21 lỗi RPM 429, B15 & B20 sai nhãn | 21/24 | 87,5% | Chưa (B21 lỗi 429, B15 & B20 sai) |
+| 4 | `run-4@20261128-102307` | `gemini-3.5-flash-lite` | Tăng backoff 429 (`15s, 30s`), chạy `--wait 4`, làm rõ luật 2 & 4 trong `SYSTEM`; **0 lỗi kỹ thuật** | 22/24 | 91,7% | Chưa (`chua_xac_dinh_dung_luc` 3/5 < 80%: B15, B16; 4 metric code còn lại đạt, `tu_choi` 4/4) |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
 ## 6. Lỗi chính
 
-Lượt 1: không có câu nào trả lời sai. Câu trượt duy nhất là B22, do lỗi hạn mức (HTTP 429). Cảnh báo: cả 24 câu đều do nhóm tự viết, nên số này lạc quan. Việc tiếp theo là thêm câu `nguoi_dung` từ phỏng vấn.
+- **Lượt 1:** không có câu trả lời sai; câu trượt duy nhất là B22 do lỗi hạn mức gói miễn phí (HTTP 429).
+- **Cải tiến → Lượt 4:** thêm retry/backoff 429, đổi sang `gemini-3.5-flash-lite`, bỏ toàn văn đoạn bài khỏi prompt và rút gọn gợi ý → hết sạch lỗi kỹ thuật (`tu_choi_dung` **4/4 = 100%**), giảm 25% token vào và 90% token ra (~0,95s/câu).
+- **Còn lại:** trên model nhẹ `flash-lite`, 2 câu `kho` (B15, B16) bị suy diễn kiểu hiểu nhầm thay vì trả `chua_xac_dinh` (`chua_xac_dinh_dung_luc` 3/5 = 60%). Cả 24 câu vẫn là `tu_viet`, cần bổ sung câu `nguoi_dung` từ phỏng vấn thật.

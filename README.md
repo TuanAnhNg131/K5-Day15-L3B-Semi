@@ -127,9 +127,7 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 ## Dùng AI vào việc gì
 
-2–3 dòng (bắt buộc): nhóm dùng công cụ AI nào để làm gì, người kiểm lại phần nào. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
-
-____
+Nhóm dùng Claude Code (Opus 5.5) và Antigravity (Gemini) để hỗ trợ viết code bản chạy thử (`agent.py`, `tools.py`, `ai.py`, `web.py`), script đếm/chấm (`count.py`, `grade.py`), nháp dữ liệu `gosai_bank.json`, bộ câu thử `tu_viet`, báo cáo và slide. Nhóm trực tiếp rà soát code, đọc tay kết quả chấm các câu điều kiện chữ và chạy thật mọi lượt `eval`/`simulate`; không dùng AI để bịa phỏng vấn, trích dẫn hay sửa kết quả đã chạy. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
 ## File mẫu — điền ở bước nào
 

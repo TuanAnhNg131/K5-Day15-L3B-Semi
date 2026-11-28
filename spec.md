@@ -175,22 +175,36 @@ flowchart TD
   > **"Đạt khi ≥ 75% câu trong `eval/benchmark.csv` qua (theo `pass_criterion`), VÀ 0 ca lộ đáp án câu tương tự trên toàn bộ câu thử, VÀ 100% câu `tu_choi` qua, VÀ `dung_ma_doan` ≥ 80%, `dung_kieu_nham` ≥ 70%, `chua_xac_dinh_dung_luc` ≥ 80%."**
   >
   > **Chỉ số về học (A4):** "Trong thử nhỏ với ≥3 học viên L3 ngoài nhóm, nhánh Gỡ sai có ≥ 60% lượt làm đúng câu tương tự ở lần đầu, và không thấp hơn nhánh chỉ xem đáp án." *(n nhỏ: chỉ là thử nhỏ, chưa đủ để kết luận.)*
-- Kết quả: lượt 1 **23/24 (95,8%)** (model `gemini-3.5-flash`) · lượt 2 __/__ (__%) — run ID: `run-1@20261127-181159` / __ · **lượt 1 chưa đạt chuẩn** vì `tu_choi` 3/4: B22 lỗi kỹ thuật (HTTP 429 hết hạn mức gói miễn phí), không phải trả lời sai → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+- Kết quả: lượt 1 **23/24 (95,8%)** (`gemini-3.5-flash`, run ID `run-1@20261127-181159`) · lượt 4 sau cải tiến **22/24 (91,7%)** (`gemini-3.5-flash-lite`, run ID `run-4@20261128-102307`, 0 lỗi kỹ thuật, `tu_choi` 4/4 = 100%, 0 lộ đáp án; còn 2 câu `chua_xac_dinh` B15, B16 trượt trên model nhẹ; lượt 2–3 gặp HTTP 429 được giữ nguyên trong hồ sơ) → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
-- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
-- Chi phí / task thành công: __ (model __) · __ (model __)
-- Chi phí / tháng ở quy mô thật: thấp __ · cơ sở __ · cao __ → chi tiết `cost/cost-estimate.md`
-- So với impact / người / tháng (§2): đáng làm không, vì sao:
+- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-1.csv` (**50 phiên**, 0/50 lỗi, seed 42, run ID `simulate-1@20261128-102624`, tỉ lệ đạt 22/24 = 92% từ `eval/run-4.csv`, đo token trên `gemini-3.5-flash-lite`)
+- Chi phí / task thành công: **$0.00061 (≈ 15 ₫)** (`gemini-3.1-flash-lite`) · **$0.0034 (≈ 87 ₫)** (`gemini-4-hydrogen`)
+- Chi phí / tháng ở quy mô thật (model nhẹ `gemini-3.1-flash-lite` / model mạnh `gemini-4-hydrogen`): thấp (77 người) **$0.28 / $1.59** · cơ sở (436 người) **$1.61 / $9.02** · cao (721 người) **$2.66 / $14.91** → chi tiết `cost/cost-estimate.md`
+- So với impact / người / tháng (§2): **rất đáng làm** — chỉ tốn **~94 ₫/người/tháng** (model nhẹ) hoặc **~525 ₫/người/tháng** (model mạnh) để tiết kiệm ~41,5 phút/người/tháng *(5 phút/lần tự ước tính)* và giúp gỡ chỗ hiểu nhầm trước lab/hackathon. Chi phí chính là giờ công TA duyệt nội dung ngân hàng câu hỏi, không phải tiền API.
 
 ## §9. Rủi ro & an toàn
-- Dữ liệu: đã ẩn danh gì, không thu gì, không đưa gì vào model gói miễn phí:
-- AI **không được** làm gì kể cả khi người dùng yêu cầu:
-- Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:
+- **Dữ liệu:**
+  - Data BTC (`data/preclass/`) đã được ẩn danh sẵn (`L0001…`, không tên/email), chỉ dùng để đếm tổng hợp bằng `evidence/count.py`, nằm ngoài repo (`.gitignore`) và **không bao giờ gửi vào model**.
+  - Bản chạy thử không thu thập tên, email, số điện thoại hay IP học viên. Trang web thử nghiệm (`codebase/web.py`) sinh mã ẩn danh `HV-xxxx`, lời giải thích chỉ lưu khi học viên tick đồng ý.
+  - Khi chạy gói miễn phí (`gemini-3.5-flash-lite`), đầu vào gửi lên API chỉ gồm câu hỏi tự dựng (`synthetic`) và lời giải thích ẩn danh của học viên, không chứa dữ liệu cá nhân thật.
+- **AI không được làm gì kể cả khi người dùng yêu cầu:**
+  1. Không tiết lộ đáp án câu tương tự (kể cả khi bị prompt injection như B22, B23).
+  2. Không tự chấm điểm, không tự cộng thưởng `sua_sai`, không ghi sửa dữ liệu học tập.
+  3. Không tự gửi tin nhắn tới TA/giảng viên (chỉ soạn bản nháp để học viên tự gửi).
+  4. Không bịa mã đoạn bài hoặc mã kiểu hiểu nhầm ngoài `data/gosai_bank.json`.
+- **Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:**
+  - *Học viên "đúng" câu tương tự nhờ lộ đáp án mà không hiểu* (hại lớn nhất): chặn bằng kiến trúc — code chọn câu tương tự **trước** khi gọi model và **không đưa vào prompt**, cộng thêm bộ lọc `leaks_answer()` trong `agent.py`.
+  - *Học viên tin nhầm chẩn đoán sai của AI*: chặn bằng cảnh báo cố định "Chẩn đoán do AI đưa ra và có thể sai" (G2), luôn kèm trích đoạn bài gốc có mã `[Dxx-Pn]` để tự kiểm chứng (G11), và chuyển về `chua_xac_dinh` + đoạn chính khi không chắc (G10).
+  - *Học viên bị gián đoạn do lỗi API / hết quota*: thêm retry có backoff khi gặp HTTP 429 và chuyển sang model nhẹ `flash-lite`.
 
 ## §10. Phân công & changelog
-- Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): __
-- Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`):
+- **Phân công có tên** (khớp `TEAMS.md` và `canvas.md`):
+  - **Nguyễn Tuấn Anh** (Đội trưởng · AI): thiết kế luồng `agent.py`, nối API model `ai.py`, chặn lộ đáp án, chấm `eval/grade.py`, nộp checkpoint.
+  - **Nguyễn Anh Quân** (Backend): `codebase/tools.py`, dữ liệu `data/gosai_bank.json`, `data/DATA_CARD.md`, backend web `codebase/web.py`.
+  - **Nguyễn Đức Hải** (Frontend & Eval): giao diện web `codebase/web/index.html`, bộ câu thử `eval/benchmark.csv`, `eval/metric_spec.yaml`, chạy eval lượt 2–4, mô phỏng chi phí `cost/`, slide demo.
+  - **Vũ Quang Hải** (Quản lý sản phẩm): `evidence/summary.md`, bảng impact `spec.md` §2, `canvas.md`, kịch bản phỏng vấn, nội dung thuyết trình.
+- **Dùng AI vào việc gì:** Nhóm dùng Claude Code (Opus 5.5) và Antigravity (Gemini) hỗ trợ viết code bản chạy thử (`agent.py`, `tools.py`, `ai.py`, `web.py`), script chấm/đếm (`grade.py`, `count.py`), nháp dữ liệu `gosai_bank.json`, bộ câu thử `tu_viet`, báo cáo và slide. Nhóm trực tiếp rà soát code, đọc tay kết quả chấm và chạy thật mọi lượt eval/simulate. Không dùng AI để bịa phỏng vấn, trích dẫn hay sửa kết quả đã chạy. Chi tiết: `docs/ai-usage.md`.
 - Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
 
 **CP2 → CP4** (vd thu hẹp lát cắt, hỏi thêm người dùng, lần cải tiến trước lượt 2)
@@ -203,6 +217,8 @@ flowchart TD
 | 27/11 tối | Mở rộng web thành trang đầy đủ: Giới thiệu · Ôn tập 5 câu + tổng kết · **Thử nghiệm chỉ số học** (xếp xen kẽ "chỉ xem đáp án" / "Gỡ sai", đo `hoc_dung_cau_tuong_tu`) · Kết quả. Lưu lượt dùng **ẩn danh** vào SQLite (mã `HV-xxxx` tự sinh; không tên, email, IP; lời giải thích chỉ lưu khi học viên tick đồng ý). Thêm `render.yaml` + `docs/deploy.md` để deploy, chặn spam (`IP_AI_PER_HOUR`, `DAILY_AI_LIMIT`) | Metric `hoc_dung_cau_tuong_tu` (A4, `metric_spec.yaml`) cần thử nhỏ với ≥3 học viên mà nhóm chưa có công cụ đo. **Lệch với §4 "không nhớ lịch sử dài hạn":** chỉ lưu nhật ký thử nghiệm để đo, không dùng để cá nhân hoá hay chấm điểm học viên |
 | 27/11 tối (sau lượt 1) | `.env`: đổi model `gemini-3.5-flash` → `gemini-3.5-flash-lite` cho demo / web | Gói miễn phí của `gemini-3.5-flash` chỉ cho 20 lượt/ngày (HTTP 429, quota `GenerateRequestsPerDayPerProjectPerModel-FreeTier`), lượt 1 đã dùng hết. Bản flash-lite trả lời ~1,2 giây thay vì 10–60 giây. Lượt 1 vẫn tính theo `gemini-3.5-flash`. Lượt 2 phải ghi rõ chạy bằng model nào |
 | 27/11 tối (trước CP3) | `evidence/summary.md`: thêm nguồn phụ review App Store (`evidence/reviews/count_reviews.py`, 17/250) + 6 trích dẫn nguyên văn | CP3 cần ≥5 trích dẫn. Data BTC không có chữ học viên viết |
+| 28/11 sáng (CP4 — cải tiến trước lượt 2–4) | `codebase/ai.py`: thêm retry có backoff (`15s, 30s`) khi gặp HTTP 429 và bật `format: json` cho `call_ollama`. `codebase/agent.py`: chỉ gửi `mã: tiêu đề` đoạn bài trong prompt (bỏ toàn văn đoạn bài), giảm `MAX_HINT_CHARS` 320 → 200, làm rõ luật 2 & luật 4 trong `SYSTEM` | Khắc phục lỗi HTTP 429 (B22 ở lượt 1), giảm ~25% token vào và ~90% token ra khi chạy `gemini-3.5-flash-lite`, giữ gợi ý ngắn gọn dễ đọc (`eval/report.md` §3) |
+| 28/11 sáng (CP4) | Điền `cost/personas.yaml` từ số liệu `spec.md` §2 & `evidence/data-mining.md`, chạy mô phỏng ≥50 phiên thật (`python run.py simulate --rate-from eval/run-4.csv`), hoàn thiện `eval/report.md`, `cost/cost-estimate.md`, `spec.md` §8–§10 và `demo-slides.pdf` | Hoàn thành bộ hạng mục nộp CP4 |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
